@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veloce | Admin Console</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <i class="fas fa-bolt"></i>
+        <span>VELOCE</span>
+      </a>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" id="nav-home">Home</a></li>
+        <li><a href="cars.html" id="nav-cars">Browse Cars</a></li>
+        <li><a href="booking.html" id="nav-bookings">My Bookings</a></li>
+        <li><a href="admin.html" class="active" id="nav-admin">Admin Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="action-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle dark/light mode">
+          <i class="fas fa-sun"></i>
+        </button>
+        
+        <a href="booking.html" class="action-btn" id="booking-cart-btn" title="View Booking" aria-label="View Booking">
+          <i class="fas fa-calendar-check"></i>
+          <span class="badge" id="booking-badge">0</span>
+        </a>
+
+        <a href="login.html" class="btn-nav-booking" id="nav-login-btn">Login / Signup</a>
+        
+        <button class="menu-btn" id="menu-btn" title="Menu" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="section" style="padding: 40px 0 10px 0;">
+    <div class="container">
+      <h1 class="section-title" style="text-align: left; margin-bottom: 8px;">Admin <span>Dashboard</span></h1>
+      <p style="color: var(--text-secondary); margin-bottom: 24px;">Manage overall reservations, check fleet availability counters, and review booking revenues.</p>
+    </div>
+  </section>
+
+  <!-- Main Management Panel -->
+  <section class="section" style="padding-top: 10px;">
+    <div class="container">
+      
+      <!-- Stats Cards -->
+      <div class="admin-stats">
+        <div class="stat-card">
+          <div class="stat-icon primary"><i class="fas fa-wallet"></i></div>
+          <div>
+            <div class="stat-val" id="stat-revenue">$0.00</div>
+            <div class="stat-lbl">Total Revenue</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon success"><i class="fas fa-calendar-check"></i></div>
+          <div>
+            <div class="stat-val" id="stat-bookings">0</div>
+            <div class="stat-lbl">Active Bookings</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon warning"><i class="fas fa-car"></i></div>
+          <div>
+            <div class="stat-val" id="stat-fleet">6</div>
+            <div class="stat-lbl">Fleet Size</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon danger"><i class="fas fa-percentage"></i></div>
+          <div>
+            <div class="stat-val" id="stat-occupancy">0%</div>
+            <div class="stat-lbl">Occupancy Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookings Table Grid -->
+      <div class="card" style="padding: 30px;">
+        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
+          <span>All User Bookings</span>
+          <button class="btn btn-secondary" onclick="clearAllBookings()" style="padding: 6px 12px; font-size: 0.8rem;"><i class="fas fa-trash"></i> Reset Database</button>
+        </h2>
+        
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Customer Details</th>
+                <th>Car Details</th>
+                <th>Rental Span</th>
+                <th>Invoice</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-booking-rows">
+              <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted);">No rental bookings found. Go register one!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <i class="fas fa-bolt"></i>
+          <span>VELOCE</span>
+        </a>
+        <p class="footer-desc">Redefining modern vehicle rentals with luxurious car selections, straightforward pricing structure, and outstanding Customer assistance.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Browse Fleet</a></li>
+          <li><a href="booking.html">My Bookings</a></li>
+          <li><a href="admin.html">Management Panel</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Fleet Types</h4>
+        <ul class="footer-links">
+          <li><a href="cars.html?category=Electric">Electric Cars</a></li>
+          <li><a href="cars.html?category=Sports">Super Sports</a></li>
+          <li><a href="cars.html?category=SUV">Premium SUVs</a></li>
+          <li><a href="cars.html?category=Luxury">Luxury Sedans</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-links">
+          <li><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--primary);"></i> +1 (555) 019-2834</li>
+          <li><i class="fas fa-envelope" style="margin-right: 8px; color: var(--primary);"></i> concierge@veloce.com</li>
+          <li><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--primary);"></i> 742 Evergreen Terrace, Luxury Hills, CA</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 VELOCE Rent-A-Car. Developed for modern web applications. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStatsAndTable();
+    });
+
+    function loadStatsAndTable() {
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      
+      // Update statistics
+      let totalRevenue = 0;
+      bookings.forEach(b => totalRevenue += b.total);
+      
+      document.getElementById('stat-revenue').textContent = `$${totalRevenue.toFixed(2)}`;
+      document.getElementById('stat-bookings').textContent = bookings.length;
+      
+      const fleetSize = 6;
+      document.getElementById('stat-fleet').textContent = fleetSize;
+      
+      const occupancy = fleetSize > 0 ? Math.min(100, Math.round((bookings.length / fleetSize) * 100)) : 0;
+      document.getElementById('stat-occupancy').textContent = `${occupancy}%`;
+
+      // Populate Table
+      const container = document.getElementById('admin-booking-rows');
+      if (bookings.length === 0) {
+        container.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--text-muted);">No rental bookings found. Go register one!</td>
+          </tr>
+        `;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => `
+        <tr>
+          <td style="font-family: monospace; font-weight: 700;">#${b.id}</td>
+          <td>
+            <strong>${b.customerName}</strong><br>
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">${b.customerEmail}</span><br>
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">${b.customerPhone}</span>
+          </td>
+          <td>${b.carName}</td>
+          <td>
+            <span style="font-size: 0.85rem;">${b.startDate} to ${b.endDate}</span><br>
+            <small style="color: var(--text-secondary);">${b.days} Days</small>
+          </td>
+          <td style="font-weight: 700; color: var(--primary);">$${b.total.toFixed(2)}</td>
+          <td>
+            <button class="btn btn-secondary" onclick="deleteBooking('${b.id}')" style="padding: 6px 10px; font-size: 0.75rem; color: var(--danger); border-color: rgba(239,68,68,0.2);" title="Cancel Booking">
+              <i class="fas fa-trash"></i> Cancel
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteBooking(bookingId) {
+      if (!confirm('Are you sure you want to cancel this booking?')) return;
+      let bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      bookings = bookings.filter(b => b.id !== bookingId);
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+      loadStatsAndTable();
+      updateBookingBadge();
+    }
+
+    function clearAllBookings() {
+      if (!confirm('Reset local storage bookings completely?')) return;
+      localStorage.removeItem('bookings');
+      loadStatsAndTable();
+      updateBookingBadge();
+    }
+  </script>
+</body>
+</html>

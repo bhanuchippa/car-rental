@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veloce | Explore Premium Fleet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <i class="fas fa-bolt"></i>
+        <span>VELOCE</span>
+      </a>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" id="nav-home">Home</a></li>
+        <li><a href="cars.html" class="active" id="nav-cars">Browse Cars</a></li>
+        <li><a href="booking.html" id="nav-bookings">My Bookings</a></li>
+        <li><a href="admin.html" id="nav-admin">Admin Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="action-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle dark/light mode">
+          <i class="fas fa-sun"></i>
+        </button>
+        
+        <a href="booking.html" class="action-btn" id="booking-cart-btn" title="View Booking" aria-label="View Booking">
+          <i class="fas fa-calendar-check"></i>
+          <span class="badge" id="booking-badge">0</span>
+        </a>
+
+        <a href="login.html" class="btn-nav-booking" id="nav-login-btn">Login / Signup</a>
+        
+        <button class="menu-btn" id="menu-btn" title="Menu" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="section" style="padding: 40px 0 10px 0;">
+    <div class="container">
+      <h1 class="section-title" style="text-align: left; margin-bottom: 8px;">Explore Our <span>Premium Fleet</span></h1>
+      <p style="color: var(--text-secondary); margin-bottom: 24px;">Discover top-performing sports cars, sophisticated high-end sedans, robust SUVs, and luxury electric vehicles.</p>
+    </div>
+  </section>
+
+  <!-- Main Grid with Filter Controls -->
+  <section class="section" style="padding-top: 10px;">
+    <div class="container">
+      
+      <!-- Filter Bar -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search-input" placeholder="Search by name, model or spec..." aria-label="Search cars">
+        </div>
+        
+        <div class="filters-box">
+          <select class="filter-select" id="filter-category" aria-label="Filter by Category">
+            <option value="all">All Categories</option>
+            <option value="Electric">Electric</option>
+            <option value="Sports">Sports</option>
+            <option value="SUV">SUV</option>
+            <option value="Luxury">Luxury</option>
+          </select>
+
+          <select class="filter-select" id="filter-price" aria-label="Filter by Price">
+            <option value="all">Any Price</option>
+            <option value="under150">Under $150/day</option>
+            <option value="150to200">$150 - $200/day</option>
+            <option value="over200">Over $200/day</option>
+          </select>
+
+          <select class="filter-select" id="sort-order" aria-label="Sort Order">
+            <option value="default">Sort by: Relevance</option>
+            <option value="low-to-high">Price: Low to High</option>
+            <option value="high-to-low">Price: High to Low</option>
+            <option value="rating">Rating: Highest</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Listing Grid -->
+      <div class="cars-grid" id="cars-list-container">
+        <!-- Dyn list -->
+      </div>
+      
+      <!-- Empty State -->
+      <div id="no-cars-found" style="display: none; text-align: center; padding: 60px 0;">
+        <i class="fas fa-car-crash" style="font-size: 3.5rem; color: var(--text-muted); margin-bottom: 20px;"></i>
+        <h3>No matching cars found</h3>
+        <p style="color: var(--text-secondary); margin-top: 8px;">Try modifying your keyword query or resetting categories.</p>
+        <button class="btn btn-secondary" id="reset-filters-btn" style="margin-top: 20px;">Reset All Filters</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Details Dialog Modal -->
+  <div class="modal" id="details-modal">
+    <div class="modal-content">
+      <button class="close-modal" id="close-details-modal"><i class="fas fa-times"></i></button>
+      <div id="modal-body-content">
+        <!-- Dyn contents -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <i class="fas fa-bolt"></i>
+          <span>VELOCE</span>
+        </a>
+        <p class="footer-desc">Redefining modern vehicle rentals with luxurious car selections, straightforward pricing structure, and outstanding Customer assistance.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Browse Fleet</a></li>
+          <li><a href="booking.html">My Bookings</a></li>
+          <li><a href="admin.html">Management Panel</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Fleet Types</h4>
+        <ul class="footer-links">
+          <li><a href="cars.html?category=Electric">Electric Cars</a></li>
+          <li><a href="cars.html?category=Sports">Super Sports</a></li>
+          <li><a href="cars.html?category=SUV">Premium SUVs</a></li>
+          <li><a href="cars.html?category=Luxury">Luxury Sedans</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-links">
+          <li><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--primary);"></i> +1 (555) 019-2834</li>
+          <li><i class="fas fa-envelope" style="margin-right: 8px; color: var(--primary);"></i> concierge@veloce.com</li>
+          <li><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--primary);"></i> 742 Evergreen Terrace, Luxury Hills, CA</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 VELOCE Rent-A-Car. Developed for modern web applications. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check query parameters
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      if (catParam) {
+        document.getElementById('filter-category').value = catParam;
+      }
+
+      renderCars();
+      setupEvents();
+    });
+
+    function setupEvents() {
+      const search = document.getElementById('search-input');
+      const category = document.getElementById('filter-category');
+      const price = document.getElementById('filter-price');
+      const sort = document.getElementById('sort-order');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      
+      const modal = document.getElementById('details-modal');
+      const closeBtn = document.getElementById('close-details-modal');
+
+      const triggerFilter = () => renderCars();
+
+      search.addEventListener('input', triggerFilter);
+      category.addEventListener('change', triggerFilter);
+      price.addEventListener('change', triggerFilter);
+      sort.addEventListener('change', triggerFilter);
+
+      resetBtn.addEventListener('click', () => {
+        search.value = '';
+        category.value = 'all';
+        price.value = 'all';
+        sort.value = 'default';
+        renderCars();
+      });
+
+      closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+    }
+
+    function renderCars() {
+      const searchVal = document.getElementById('search-input').value.toLowerCase();
+      const categoryVal = document.getElementById('filter-category').value;
+      const priceVal = document.getElementById('filter-price').value;
+      const sortVal = document.getElementById('sort-order').value;
+
+      let list = getAllCars();
+
+      // Filter category
+      if (categoryVal !== 'all') {
+        list = list.filter(c => c.category === categoryVal);
+      }
+
+      // Filter price
+      if (priceVal === 'under150') {
+        list = list.filter(c => c.price < 150);
+      } else if (priceVal === '150to200') {
+        list = list.filter(c => c.price >= 150 && c.price <= 200);
+      } else if (priceVal === 'over200') {
+        list = list.filter(c => c.price > 200);
+      }
+
+      // Filter search name
+      if (searchVal) {
+        list = list.filter(c => 
+          c.name.toLowerCase().includes(searchVal) || 
+          c.description.toLowerCase().includes(searchVal) ||
+          c.fuel.toLowerCase().includes(searchVal)
+        );
+      }
+
+      // Sort logic
+      if (sortVal === 'low-to-high') {
+        list.sort((a,b) => a.price - b.price);
+      } else if (sortVal === 'high-to-low') {
+        list.sort((a,b) => b.price - a.price);
+      } else if (sortVal === 'rating') {
+        list.sort((a,b) => b.rating - a.rating);
+      }
+
+      // Display
+      const container = document.getElementById('cars-list-container');
+      const emptyState = document.getElementById('no-cars-found');
+
+      if (list.length === 0) {
+        container.innerHTML = '';
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+        container.innerHTML = list.map((car, idx) => `
+          <div class="car-card">
+            <div class="car-img-wrapper">
+              <span class="car-tag">${car.category}</span>
+              <span class="car-rating"><i class="fas fa-star"></i> ${car.rating}</span>
+              <img src="${car.image}" alt="${car.name}">
+            </div>
+            <div class="car-details">
+              <h3 class="car-title">${car.name}</h3>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <i class="fas fa-gas-pump"></i>
+                  <span>${car.fuel}</span>
+                </div>
+                <div class="spec-item">
+                  <i class="fas fa-cog"></i>
+                  <span>${car.transmission}</span>
+                </div>
+                <div class="spec-item">
+                  <i class="fas fa-users"></i>
+                  <span>${car.seating}</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="price-box">
+                  <span class="amount">$${car.price}</span>
+                  <span class="period">/ day</span>
+                </div>
+                <div style="display:flex; gap: 8px;">
+                  <button class="btn btn-secondary" onclick="viewCarDetail('${car.id}')" style="padding: 8px 14px; font-size: 0.85rem;" title="View Details">Details</button>
+                  <button class="btn btn-primary" onclick="bookCarDirect('${car.id}')" style="padding: 8px 14px; font-size: 0.85rem;" ${car.availability === 'Rented' ? 'disabled' : ''}>
+                    ${car.availability === 'Rented' ? 'Rented' : 'Rent Now'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function viewCarDetail(carId) {
+      const car = getAllCars().find(c => c.id === carId);
+      if (!car) return;
+
+      const modal = document.getElementById('details-modal');
+      const body = document.getElementById('modal-body-content');
+      if (!modal || !body) return;
+
+      body.innerHTML = `
+        <div style="text-align: center; margin-bottom: 24px;">
+          <img src="${car.image}" alt="${car.name}" style="max-width: 80%; height: auto; max-height: 180px; object-fit: contain;">
+        </div>
+        <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 8px;">${car.name}</h2>
+        <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+          <span class="status-badge ${car.availability === 'Available' ? 'available' : 'rented'}">${car.availability}</span>
+          <span style="font-weight: 700; color: var(--warning);"><i class="fas fa-star"></i> ${car.rating} Rating</span>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">${car.description}</p>
+        
+        <div class="car-specs" style="margin-bottom: 24px;">
+          <div class="spec-item">
+            <i class="fas fa-gas-pump"></i>
+            <strong>Fuel</strong>
+            <span>${car.fuel}</span>
+          </div>
+          <div class="spec-item">
+            <i class="fas fa-cog"></i>
+            <strong>Transmission</strong>
+            <span>${car.transmission}</span>
+          </div>
+          <div class="spec-item">
+            <i class="fas fa-users"></i>
+            <strong>Seating</strong>
+            <span>${car.seating}</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 20px;">
+          <div class="price-box">
+            <span class="amount">$${car.price}</span>
+            <span class="period">/ day</span>
+          </div>
+          <button class="btn btn-primary" onclick="bookCarDirect('${car.id}')" ${car.availability === 'Rented' ? 'disabled' : ''}>
+            ${car.availability === 'Rented' ? 'Not Available' : 'Proceed to Booking'}
+          </button>
+        </div>
+      `;
+
+      modal.classList.add('active');
+    }
+
+    function bookCarDirect(carId) {
+      setSelectedCar(carId);
+      window.location.href = 'booking.html';
+    }
+  </script>
+</body>
+</html>

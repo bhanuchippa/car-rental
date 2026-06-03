@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veloce | Rent Your Ride</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <i class="fas fa-bolt"></i>
+        <span>VELOCE</span>
+      </a>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" id="nav-home">Home</a></li>
+        <li><a href="cars.html" id="nav-cars">Browse Cars</a></li>
+        <li><a href="booking.html" class="active" id="nav-bookings">My Bookings</a></li>
+        <li><a href="admin.html" id="nav-admin">Admin Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="action-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle dark/light mode">
+          <i class="fas fa-sun"></i>
+        </button>
+        
+        <a href="booking.html" class="action-btn" id="booking-cart-btn" title="View Booking" aria-label="View Booking">
+          <i class="fas fa-calendar-check"></i>
+          <span class="badge" id="booking-badge">0</span>
+        </a>
+
+        <a href="login.html" class="btn-nav-booking" id="nav-login-btn">Login / Signup</a>
+        
+        <button class="menu-btn" id="menu-btn" title="Menu" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="section" style="padding: 40px 0 10px 0;">
+    <div class="container">
+      <h1 class="section-title" style="text-align: left; margin-bottom: 8px;">Complete your <span>Booking</span></h1>
+      <p style="color: var(--text-secondary); margin-bottom: 24px;">Please review the selected vehicle rates and enter validation details to secure your rental reservation.</p>
+    </div>
+  </section>
+
+  <!-- Main Booking Details -->
+  <section class="section" style="padding-top: 10px;">
+    <div class="container">
+      <div class="booking-grid">
+        
+        <!-- Left Column: Form -->
+        <div class="card">
+          <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">Contact & Rental Details</h2>
+          <form id="booking-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="booking-fullname">Full Name</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-user"></i>
+                  <input type="text" class="form-control" id="booking-fullname" required placeholder="John Doe">
+                </div>
+                <span class="error-msg" id="name-error" style="color:var(--danger); font-size:0.8rem; display:none;">Name is required.</span>
+              </div>
+              <div class="form-group">
+                <label for="booking-email">Email Address</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-envelope"></i>
+                  <input type="email" class="form-control" id="booking-email" required placeholder="john@example.com">
+                </div>
+                <span class="error-msg" id="email-error" style="color:var(--danger); font-size:0.8rem; display:none;">Enter a valid email.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="booking-phone">Phone Number</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-phone"></i>
+                  <input type="tel" class="form-control" id="booking-phone" required placeholder="+1 (555) 123-4567">
+                </div>
+                <span class="error-msg" id="phone-error" style="color:var(--danger); font-size:0.8rem; display:none;">Phone is required.</span>
+              </div>
+              <div class="form-group">
+                <label for="booking-license">Driver's License Number</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-id-card"></i>
+                  <input type="text" class="form-control" id="booking-license" required placeholder="DL-982348A">
+                </div>
+                <span class="error-msg" id="license-error" style="color:var(--danger); font-size:0.8rem; display:none;">Driver license is required.</span>
+              </div>
+            </div>
+
+            <h2 style="font-size: 1.5rem; font-weight: 700; margin-top: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">Select Dates & Vehicle</h2>
+            
+            <div class="form-group">
+              <label for="booking-car-select">Choose Car</label>
+              <div class="input-wrapper">
+                <i class="fas fa-car"></i>
+                <select class="form-control" id="booking-car-select" required>
+                  <!-- Dynamically populated -->
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="booking-start">Start Rental Date</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-calendar-plus"></i>
+                  <input type="date" class="form-control" id="booking-start" required>
+                </div>
+                <span class="error-msg" id="start-error" style="color:var(--danger); font-size:0.8rem; display:none;">Start date is required.</span>
+              </div>
+              <div class="form-group">
+                <label for="booking-end">End Rental Date</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-calendar-minus"></i>
+                  <input type="date" class="form-control" id="booking-end" required>
+                </div>
+                <span class="error-msg" id="end-error" style="color:var(--danger); font-size:0.8rem; display:none;">End date must be after Start.</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;" id="submit-booking-btn">Confirm Reservation</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Cost Summary -->
+        <div class="summary-card">
+          <div class="summary-header">
+            <h3 id="summary-car-name">Tesla Model S Plaid</h3>
+            <img src="images/tesla.png" alt="Car Image" id="summary-car-img">
+          </div>
+          <div class="summary-body">
+            <div class="summary-row">
+              <span>Daily Rate</span>
+              <span id="summary-daily-rate">$150.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Total Rental Days</span>
+              <span id="summary-total-days">1 Day</span>
+            </div>
+            <div class="summary-row">
+              <span>Security Deposit (Refundable)</span>
+              <span>$200.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Local Sales Tax (12%)</span>
+              <span id="summary-tax">$18.00</span>
+            </div>
+            
+            <div class="summary-row total">
+              <span>Total Price</span>
+              <span id="summary-grand-total">$368.00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Booking History Sub-Section -->
+      <div class="card" style="margin-top: 50px; padding: 30px;">
+        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-history" style="color: var(--primary);"></i> Booking History & Receipts
+        </h2>
+        <div class="table-responsive">
+          <table class="table" id="booking-history-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Car Model</th>
+                <th>Dates</th>
+                <th>Total Days</th>
+                <th>Total Price</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="booking-history-rows">
+              <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted);">No booking history records found in this browser.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <i class="fas fa-bolt"></i>
+          <span>VELOCE</span>
+        </a>
+        <p class="footer-desc">Redefining modern vehicle rentals with luxurious car selections, straightforward pricing structure, and outstanding Customer assistance.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Browse Fleet</a></li>
+          <li><a href="booking.html">My Bookings</a></li>
+          <li><a href="admin.html">Management Panel</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Fleet Types</h4>
+        <ul class="footer-links">
+          <li><a href="cars.html?category=Electric">Electric Cars</a></li>
+          <li><a href="cars.html?category=Sports">Super Sports</a></li>
+          <li><a href="cars.html?category=SUV">Premium SUVs</a></li>
+          <li><a href="cars.html?category=Luxury">Luxury Sedans</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-links">
+          <li><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--primary);"></i> +1 (555) 019-2834</li>
+          <li><i class="fas fa-envelope" style="margin-right: 8px; color: var(--primary);"></i> concierge@veloce.com</li>
+          <li><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--primary);"></i> 742 Evergreen Terrace, Luxury Hills, CA</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 VELOCE Rent-A-Car. Developed for modern web applications. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initDateInputs();
+      populateCarSelect();
+      updateSummaryCard();
+      renderBookingHistory();
+      
+      // Events
+      document.getElementById('booking-car-select').addEventListener('change', (e) => {
+        setSelectedCar(e.target.value);
+        updateSummaryCard();
+      });
+
+      document.getElementById('booking-start').addEventListener('change', () => {
+        const start = document.getElementById('booking-start').value;
+        const end = document.getElementById('booking-end');
+        if (start) {
+          end.min = start;
+        }
+        updateSummaryCard();
+      });
+
+      document.getElementById('booking-end').addEventListener('change', updateSummaryCard);
+
+      document.getElementById('booking-form').addEventListener('submit', handleFormSubmit);
+    });
+
+    function initDateInputs() {
+      const today = new Date().toISOString().split('T')[0];
+      const startInput = document.getElementById('booking-start');
+      const endInput = document.getElementById('booking-end');
+
+      startInput.min = today;
+      startInput.value = today;
+      
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowStr = tomorrow.toISOString().split('T')[0];
+      endInput.min = today;
+      endInput.value = tomorrowStr;
+    }
+
+    function populateCarSelect() {
+      const select = document.getElementById('booking-car-select');
+      const activeCar = getSelectedCar();
+
+      select.innerHTML = getAllCars().map(c => `
+        <option value="${c.id}" ${c.id === activeCar.id ? 'selected' : ''}>${c.name} - $${c.price}/day</option>
+      `).join('');
+    }
+
+    function updateSummaryCard() {
+      const activeCar = getSelectedCar();
+      const startVal = document.getElementById('booking-start').value;
+      const endVal = document.getElementById('booking-end').value;
+
+      if (!activeCar) return;
+
+      document.getElementById('summary-car-name').textContent = activeCar.name;
+      document.getElementById('summary-car-img').src = activeCar.image;
+      document.getElementById('summary-daily-rate').textContent = `$${activeCar.price.toFixed(2)}`;
+
+      let days = 1;
+      if (startVal && endVal) {
+        const sDate = new Date(startVal);
+        const eDate = new Date(endVal);
+        const diffTime = eDate - sDate;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        if (diffDays > 0) {
+          days = diffDays;
+        }
+      }
+
+      document.getElementById('summary-total-days').textContent = `${days} Day${days > 1 ? 's' : ''}`;
+
+      const carCost = activeCar.price * days;
+      const tax = carCost * 0.12;
+      const deposit = 200.0;
+      const grandTotal = carCost + tax + deposit;
+
+      document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('summary-grand-total').textContent = `$${grandTotal.toFixed(2)}`;
+    }
+
+    function renderBookingHistory() {
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      const container = document.getElementById('booking-history-rows');
+
+      if (bookings.length === 0) {
+        container.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--text-muted);">No booking history records found in this browser.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => `
+        <tr>
+          <td style="font-family: monospace; font-weight: 700;">#${b.id}</td>
+          <td>${b.carName}</td>
+          <td>${b.startDate} to ${b.endDate}</td>
+          <td>${b.days} Days</td>
+          <td style="font-weight: 700; color: var(--primary);">$${b.total.toFixed(2)}</td>
+          <td><span class="status-badge available" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);">Confirmed</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+
+      // Reset error messages
+      document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+
+      let isValid = true;
+      const name = document.getElementById('booking-fullname').value.trim();
+      const email = document.getElementById('booking-email').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const license = document.getElementById('booking-license').value.trim();
+      const start = document.getElementById('booking-start').value;
+      const end = document.getElementById('booking-end').value;
+
+      if (!name) {
+        document.getElementById('name-error').style.display = 'block';
+        isValid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        document.getElementById('email-error').style.display = 'block';
+        isValid = false;
+      }
+
+      if (!phone) {
+        document.getElementById('phone-error').style.display = 'block';
+        isValid = false;
+      }
+
+      if (!license) {
+        document.getElementById('license-error').style.display = 'block';
+        isValid = false;
+      }
+
+      const sDate = new Date(start);
+      const eDate = new Date(end);
+      if (!start) {
+        document.getElementById('start-error').style.display = 'block';
+        isValid = false;
+      }
+      if (!end || eDate < sDate) {
+        document.getElementById('end-error').style.display = 'block';
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      // Create Booking Object
+      const activeCar = getSelectedCar();
+      const diffTime = eDate - sDate;
+      const days = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+      const totalCost = (activeCar.price * days) * 1.12 + 200.0;
+
+      const newBooking = {
+        id: Math.random().toString(36).substring(2, 8).toUpperCase(),
+        carId: activeCar.id,
+        carName: activeCar.name,
+        customerName: name,
+        customerEmail: email,
+        customerPhone: phone,
+        startDate: start,
+        endDate: end,
+        days: days,
+        total: totalCost
+      };
+
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      bookings.unshift(newBooking);
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+
+      // Reset form
+      document.getElementById('booking-form').reset();
+      initDateInputs();
+      updateBookingBadge();
+      updateSummaryCard();
+      renderBookingHistory();
+
+      alert(`Booking Confirmed! Your Booking Reference ID is: #${newBooking.id}`);
+    }
+  </script>
+</body>
+</html>
